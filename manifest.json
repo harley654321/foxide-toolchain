@@ -5,15 +5,30 @@
     {
       "id": "jdk",
       "title": "Java 21",
-      "version": "21.0.5",
+      "version": "21.0.13",
       "arch": "arm64-v8a",
       "kind": "JDK",
-      "url": "https://github.com/harley654321/foxide-toolchain/releases/download/jdk-21.0.5-arm64/jdk-21.0.5-arm64.zip",
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-      "sizeBytes": 96468992,
-      "unpackedBytes": 268435456,
-      "available": false,
-      "note": "Pendiente de publicar el build para Android (bionic), no el de Adoptium"
+      "url": "https://github.com/harley654321/foxide-toolchain/releases/download/v1/jdk-21.0.13-aarch64.zip",
+      "sha256": "58df7f13e3728747aa446f2f7bc0342178734b0561bbf12f3927bc90bdd5df93",
+      "sizeBytes": 66538807,
+      "unpackedBytes": 185605831,
+      "available": true,
+      "entry": "jdk/bin/java",
+      "note": "OpenJDK 21.0.13 para Android arm64, con sus librerías y sus certificados dentro"
+    },
+    {
+      "id": "build-tools",
+      "title": "Build tools 34",
+      "version": "34.0.4",
+      "arch": "arm64-v8a",
+      "kind": "BUILD_TOOLS",
+      "url": "https://github.com/harley654321/foxide-toolchain/releases/download/v1/build-tools-34.0.4-aarch64.zip",
+      "sha256": "49858fe3850f7b46956849661f796fad4deca2a2bef1a445721e383b072a7b34",
+      "sizeBytes": 57742034,
+      "unpackedBytes": 148726167,
+      "available": true,
+      "entry": "build-tools/34.0.4/aapt2",
+      "note": "aapt2 estático para Android, zipalign, apksigner y d8"
     },
     {
       "id": "platform",
@@ -21,38 +36,12 @@
       "version": "36",
       "arch": "any",
       "kind": "SDK_PLATFORM",
-      "url": "https://github.com/harley654321/foxide-toolchain/releases/download/platform-36/platform-36.zip",
+      "url": "https://github.com/harley654321/foxide-toolchain/releases/download/v1/platform-36.zip",
       "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-      "sizeBytes": 61865984,
+      "sizeBytes": 62914560,
       "unpackedBytes": 178257920,
       "available": false,
-      "note": "android.jar y su source.properties"
-    },
-    {
-      "id": "build-tools",
-      "title": "Build tools 36",
-      "version": "36.0.0",
-      "arch": "any",
-      "kind": "BUILD_TOOLS",
-      "url": "https://github.com/harley654321/foxide-toolchain/releases/download/build-tools-36/build-tools-36.zip",
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-      "sizeBytes": 52428800,
-      "unpackedBytes": 136314880,
-      "available": false,
-      "note": "d8, r8, zipalign, apksigner y sus librerías"
-    },
-    {
-      "id": "aapt2",
-      "title": "aapt2 para Android",
-      "version": "9.0.0-14304508",
-      "arch": "arm64-v8a",
-      "kind": "AAPT2",
-      "url": "https://github.com/harley654321/foxide-toolchain/releases/download/aapt2-arm64/aapt2-arm64.zip",
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-      "sizeBytes": 2097152,
-      "unpackedBytes": 5242880,
-      "available": false,
-      "note": "Compilado para bionic: el de Google es x86_64 y no arranca en el teléfono"
+      "note": "En preparación"
     }
   ]
 }
