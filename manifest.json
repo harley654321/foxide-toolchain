@@ -37,11 +37,12 @@
       "arch": "any",
       "kind": "SDK_PLATFORM",
       "url": "https://github.com/harley654321/foxide-toolchain/releases/download/v1/platform-36.zip",
-      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-      "sizeBytes": 62914560,
-      "unpackedBytes": 178257920,
-      "available": false,
-      "note": "En preparación"
+      "sha256": "1a5160c692fcb241eb133616f229b9513d8e5fe6e844b9e2d88c8140226107e4",
+      "sizeBytes": 27169291,
+      "unpackedBytes": 30006028,
+      "available": true,
+      "note": "android.jar de la API 36 con su build.prop, framework.aidl y anotaciones; sirve para compilar contra Android 16",
+      "entry": "platforms/android-36/android.jar"
     }
   ]
 }

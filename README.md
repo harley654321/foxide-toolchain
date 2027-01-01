@@ -48,9 +48,9 @@ stat -c%s jdk-21.0.5-arm64.zip
 
 ## Estado
 
-Los cuatro paquetes están declarados con `available: false`: el contrato y la app
-ya existen, los binarios se publican en cuanto estén preparados. La app muestra
-"Sin publicar" y no intenta descargarlos.
+Los tres paquetes que la compilación necesita están publicados con `available: true`:
+`jdk`, `build-tools` y `platform`. El JDK y build-tools son para arm64; la
+plataforma vale para cualquier arquitectura, porque `android.jar` es bytecode.
 
 ## Paquetes publicados
 
@@ -58,13 +58,14 @@ ya existen, los binarios se publican en cuanto estén preparados. La app muestra
 | --- | --- | --- | --- |
 | `jdk-21.0.13-aarch64.zip` | arm64-v8a | 63,5 MB | OpenJDK 21.0.13 para Android, sin jmods, demo ni man, con las librerías nativas que necesita y los certificados dentro |
 | `build-tools-34.0.4-aarch64.zip` | arm64-v8a | 55,1 MB | `aapt2` estático para Android, `zipalign`, `apksigner`, `d8` y el resto de build-tools |
+| `platform-36.zip` | cualquiera | 25,9 MB | `android.jar` de la API 36 con `build.prop`, `framework.aidl`, `package.xml` y las anotaciones. Sin `data/`, `skins` ni `templates`: para compilar no hacen falta |
 
 El sha256 de cada uno está en `manifest.json` y coincide con el que publica
 GitHub para cada archivo.
 
 ### De dónde salen
 
-Ninguno de los dos se compila aquí todavía:
+Ninguno se compila aquí todavía:
 
 - **Java 21**: paquete `openjdk-21` de Termux, compilado para bionic en arm64.
   Se quitó `jmods`, `demo`, `man` e `include`, se resolvieron los 214 enlaces
@@ -76,10 +77,23 @@ Ninguno de los dos se compila aquí todavía:
 - **Build tools 34**: los de AOSP compilados para Android por AndroidIDE.
   Licencia Apache 2.0. Fuente:
   https://github.com/AndroidIDEOfficial/androidide-tools
+- **Plataforma 36**: el `android.jar` oficial del SDK de Google, empaquetado tal
+  cual con lo que la compilación necesita. Licencia Apache 2.0.
 
 ### Pendiente
 
-- **Plataforma 36** (`android.jar`): se publica tal cual, sin recompilar.
 - **aapt2 propio**: hoy se usa el de build-tools de AndroidIDE. Compilarlo aquí
   permite actualizarlo por nuestra cuenta.
 - **JDK para armeabi-v7a**: Termux no publica OpenJDK 21 de 32 bits.
+
+## La plataforma 36
+
+`platform-36.zip` se descomprime en `platforms/android-36/`. Trae:
+
+- `android.jar`: contra esto compila javac y contra esto enlaza `aapt2`.
+- `build.prop` y `source.properties`: de aquí sale la versión que AGP reporta.
+- `package.xml`: para que el SDK local reconozca el paquete como instalado.
+- `optional/annotations.zip` y `framework.aidl`: anotaciones de nulabilidad y AIDL.
+
+Se dejaron fuera `data/` (107 MB de recursos del sistema), `skins`, `templates` y
+`android-stubs-src.jar`: ninguno hace falta para compilar un proyecto.
