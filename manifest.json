@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "updated": "2027-01-01",
+  "packages": [
+    {
+      "id": "jdk",
+      "title": "Java 21",
+      "version": "21.0.5",
+      "arch": "arm64-v8a",
+      "kind": "JDK",
+      "url": "https://github.com/harley654321/foxide-toolchain/releases/download/jdk-21.0.5-arm64/jdk-21.0.5-arm64.zip",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sizeBytes": 96468992,
+      "unpackedBytes": 268435456,
+      "available": false,
+      "note": "Pendiente de publicar el build para Android (bionic), no el de Adoptium"
+    },
+    {
+      "id": "platform",
+      "title": "Plataforma Android 36",
+      "version": "36",
+      "arch": "any",
+      "kind": "SDK_PLATFORM",
+      "url": "https://github.com/harley654321/foxide-toolchain/releases/download/platform-36/platform-36.zip",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sizeBytes": 61865984,
+      "unpackedBytes": 178257920,
+      "available": false,
+      "note": "android.jar y su source.properties"
+    },
+    {
+      "id": "build-tools",
+      "title": "Build tools 36",
+      "version": "36.0.0",
+      "arch": "any",
+      "kind": "BUILD_TOOLS",
+      "url": "https://github.com/harley654321/foxide-toolchain/releases/download/build-tools-36/build-tools-36.zip",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sizeBytes": 52428800,
+      "unpackedBytes": 136314880,
+      "available": false,
+      "note": "d8, r8, zipalign, apksigner y sus librerías"
+    },
+    {
+      "id": "aapt2",
+      "title": "aapt2 para Android",
+      "version": "9.0.0-14304508",
+      "arch": "arm64-v8a",
+      "kind": "AAPT2",
+      "url": "https://github.com/harley654321/foxide-toolchain/releases/download/aapt2-arm64/aapt2-arm64.zip",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "sizeBytes": 2097152,
+      "unpackedBytes": 5242880,
+      "available": false,
+      "note": "Compilado para bionic: el de Google es x86_64 y no arranca en el teléfono"
+    }
+  ]
+}
