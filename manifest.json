@@ -5,16 +5,16 @@
     {
       "id": "jdk",
       "title": "Java 21",
-      "version": "21.0.13",
+      "version": "21.0.13-2",
       "arch": "arm64-v8a",
       "kind": "JDK",
-      "url": "https://github.com/harley654321/foxide-toolchain/releases/download/v1/jdk-21.0.13-aarch64.zip",
-      "sha256": "58df7f13e3728747aa446f2f7bc0342178734b0561bbf12f3927bc90bdd5df93",
-      "sizeBytes": 66538807,
-      "unpackedBytes": 185605831,
+      "url": "https://github.com/harley654321/foxide-toolchain/releases/download/v2/jdk-21.0.13-2-aarch64.zip",
+      "sha256": "e1a874ca386dccda0d7b9319d6dbe0db7ce1a16f19287a3af25e7f30c2ef9f9c",
+      "sizeBytes": 67005287,
+      "unpackedBytes": 187029527,
       "available": true,
       "entry": "jdk/bin/java",
-      "note": "OpenJDK 21.0.13 para Android arm64, con sus librerías y sus certificados dentro"
+      "note": "OpenJDK 21.0.13 para Android arm64, con sus librerías y sus certificados dentro; trae libc++_shared.so, que libandroid-spawn.so necesita para que arranque la JVM"
     },
     {
       "id": "build-tools",

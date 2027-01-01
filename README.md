@@ -56,18 +56,32 @@ plataforma vale para cualquier arquitectura, porque `android.jar` es bytecode.
 
 | Paquete | Arquitectura | Tamaño | Qué trae |
 | --- | --- | --- | --- |
-| `jdk-21.0.13-aarch64.zip` | arm64-v8a | 63,5 MB | OpenJDK 21.0.13 para Android, sin jmods, demo ni man, con las librerías nativas que necesita y los certificados dentro |
+| `jdk-21.0.13-2-aarch64.zip` | arm64-v8a | 63,9 MB | OpenJDK 21.0.13 para Android, sin jmods, demo ni man, con las librerías nativas que necesita (incluida `libc++_shared.so`) y los certificados dentro |
 | `build-tools-34.0.4-aarch64.zip` | arm64-v8a | 55,1 MB | `aapt2` estático para Android, `zipalign`, `apksigner`, `d8` y el resto de build-tools |
 | `platform-36.zip` | cualquiera | 25,9 MB | `android.jar` de la API 36 con `build.prop`, `framework.aidl`, `package.xml` y las anotaciones. Sin `data/`, `skins` ni `templates`: para compilar no hacen falta |
 
 El sha256 de cada uno está en `manifest.json` y coincide con el que publica
 GitHub para cada archivo.
 
+### El JDK necesitó `libc++_shared.so` (release v2)
+
+La primera versión del JDK no arrancaba en el teléfono: `libjvm.so` carga
+`libandroid-spawn.so`, que es de Termux y depende de `libc++_shared.so`. Esa
+librería no venía en el paquete, así que la JVM moría antes de ejecutar una
+línea de Java con `dlopen failed: library "libc++_shared.so" not found`.
+
+`jdk-21.0.13-2-aarch64.zip` es el mismo OpenJDK con
+`jdk/android-libs/libc++_shared.so` añadido (paquete `libc++` 30 de Termux,
+compilado con NDK r28 para Android 21 o más). Por eso la versión del paquete es
+`21.0.13-2`: la app ve la diferencia y ofrece actualizar en Herramientas.
+`build-tools` y `platform` no cambian y siguen en `v1`.
+
 ### De dónde salen
 
 Ninguno se compila aquí todavía:
 
-- **Java 21**: paquete `openjdk-21` de Termux, compilado para bionic en arm64.
+- **Java 21**: paquete `openjdk-21` de Termux, compilado para bionic en arm64, más
+  `libc++_shared.so` del paquete `libc++` de Termux.
   Se quitó `jmods`, `demo`, `man` e `include`, se resolvieron los 214 enlaces
   simbólicos para que el ZIP se pueda descomprimir en Android sin soporte de
   enlaces, y se sustituyó `lib/security/cacerts`, que apuntaba a una ruta de
