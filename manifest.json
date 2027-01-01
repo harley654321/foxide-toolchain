@@ -33,15 +33,15 @@
     {
       "id": "platform",
       "title": "Plataforma Android 36",
-      "version": "36",
+      "version": "36.2",
       "arch": "any",
       "kind": "SDK_PLATFORM",
-      "url": "https://github.com/harley654321/foxide-toolchain/releases/download/v1/platform-36.zip",
-      "sha256": "1a5160c692fcb241eb133616f229b9513d8e5fe6e844b9e2d88c8140226107e4",
-      "sizeBytes": 27169291,
-      "unpackedBytes": 30006028,
+      "url": "https://github.com/harley654321/foxide-toolchain/releases/download/v3/platform-36.zip",
+      "sha256": "9db8abd46e41a2db5d57ffa25dd85570170c6630bc9e204545e4e4bb3add9b51",
+      "sizeBytes": 27555444,
+      "unpackedBytes": 30553040,
       "available": true,
-      "note": "android.jar de la API 36 con su build.prop, framework.aidl y anotaciones; sirve para compilar contra Android 16",
+      "note": "android.jar de la API 36 con su build.prop, framework.aidl y anotaciones, con la tabla de recursos reescrita en el formato denso clasico. El original usa entradas dispersas y desplazamientos de 16 bits, que el aapt2 de build-tools 34.0.4 para arm64 no sabe leer: fallaba con RES_TABLE_TYPE_TYPE entry offsets overlap actual entry data y AGP lo contaba como failed to load include path android.jar.",
       "entry": "platforms/android-36/android.jar"
     }
   ]
