@@ -51,3 +51,35 @@ stat -c%s jdk-21.0.5-arm64.zip
 Los cuatro paquetes están declarados con `available: false`: el contrato y la app
 ya existen, los binarios se publican en cuanto estén preparados. La app muestra
 "Sin publicar" y no intenta descargarlos.
+
+## Paquetes publicados
+
+| Paquete | Arquitectura | Tamaño | Qué trae |
+| --- | --- | --- | --- |
+| `jdk-21.0.13-aarch64.zip` | arm64-v8a | 63,5 MB | OpenJDK 21.0.13 para Android, sin jmods, demo ni man, con las librerías nativas que necesita y los certificados dentro |
+| `build-tools-34.0.4-aarch64.zip` | arm64-v8a | 55,1 MB | `aapt2` estático para Android, `zipalign`, `apksigner`, `d8` y el resto de build-tools |
+
+El sha256 de cada uno está en `manifest.json` y coincide con el que publica
+GitHub para cada archivo.
+
+### De dónde salen
+
+Ninguno de los dos se compila aquí todavía:
+
+- **Java 21**: paquete `openjdk-21` de Termux, compilado para bionic en arm64.
+  Se quitó `jmods`, `demo`, `man` e `include`, se resolvieron los 214 enlaces
+  simbólicos para que el ZIP se pueda descomprimir en Android sin soporte de
+  enlaces, y se sustituyó `lib/security/cacerts`, que apuntaba a una ruta de
+  Termux, por el archivo real de `ca-certificates-java`.
+  Licencia GPLv2 con Classpath Exception. Fuente:
+  https://github.com/termux/termux-packages
+- **Build tools 34**: los de AOSP compilados para Android por AndroidIDE.
+  Licencia Apache 2.0. Fuente:
+  https://github.com/AndroidIDEOfficial/androidide-tools
+
+### Pendiente
+
+- **Plataforma 36** (`android.jar`): se publica tal cual, sin recompilar.
+- **aapt2 propio**: hoy se usa el de build-tools de AndroidIDE. Compilarlo aquí
+  permite actualizarlo por nuestra cuenta.
+- **JDK para armeabi-v7a**: Termux no publica OpenJDK 21 de 32 bits.
